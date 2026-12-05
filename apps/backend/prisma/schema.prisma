@@ -38,3 +38,8 @@ model Manager {
   title      String
   pronouns   String?
 }
+
+model User {
+  id        String @id
+}
+

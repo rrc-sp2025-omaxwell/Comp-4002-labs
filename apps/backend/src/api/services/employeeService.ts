@@ -2,6 +2,7 @@
 import { Employee } from "@prisma/client";
 import type { DepartmentData } from "../../../../../shared/types/department_data_type"
 
+
 // Initialize prisma client if not alreade and use queries here
 import prisma from "../../../prisma/client";
 

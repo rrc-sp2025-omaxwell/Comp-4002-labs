@@ -8,9 +8,16 @@ const BASE_URL = `${import.meta.env.VITE_API_BASE_URL}/api/v1`;
 const EMPLOYEE_ENDPOINT = "/employees"
 
 // Get Employees
-export async function fetchEmployees(): Promise<DepartmentData> {
+export async function fetchEmployees(
+    sessionToken?: string|null
+    ): Promise<DepartmentData> {
     const employeeResponse: Response = await fetch(
-        `${BASE_URL}${EMPLOYEE_ENDPOINT}`
+        `${BASE_URL}${EMPLOYEE_ENDPOINT}`,
+        sessionToken? {
+            headers: {
+                Authorization: `Bearer ${sessionToken}`,
+            } 
+        } : undefined
     );
 
     if(!employeeResponse.ok) {
@@ -24,7 +31,8 @@ export async function fetchEmployees(): Promise<DepartmentData> {
 // Add employee
 export async function AddEmployee(
     employeeName: string,
-    departmentName: string
+    departmentName: string,
+    sessionToken: string
 ): Promise<DepartmentData> {
     const employeeResponse: Response = await fetch(
         `${BASE_URL}${EMPLOYEE_ENDPOINT}`,
@@ -32,6 +40,7 @@ export async function AddEmployee(
             method: "POST",
             headers: {
             "Content-Type": "application/json",
+            Authorization: `Bearer ${sessionToken}`
             },
             body: JSON.stringify({
                 name: employeeName,
