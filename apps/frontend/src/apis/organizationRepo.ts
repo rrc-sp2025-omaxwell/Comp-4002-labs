@@ -8,9 +8,14 @@ const BASE_URL = `${import.meta.env.VITE_API_BASE_URL}/api/v1`;
 const ORGANIZATION_ENDPOINT = "/organization"
 
 // Get Management
-export async function fetchManagement(): Promise<ManagementRole> {
+export async function fetchManagement(sessionToken?: string|null): Promise<ManagementRole> {
     const managementResponse: Response = await fetch(
-        `${BASE_URL}${ORGANIZATION_ENDPOINT}`
+        `${BASE_URL}${ORGANIZATION_ENDPOINT}`,
+        sessionToken? {
+            headers: {
+                Authorization: `Bearer ${sessionToken}`,
+            } 
+        } : undefined
     );
 
     if(!managementResponse.ok) {
@@ -25,7 +30,9 @@ export async function fetchManagement(): Promise<ManagementRole> {
 // Add Managar
 export async function AddManager(
     firstName: string, lastName: string, title:string,
-    managementRole: string, pronouns?:string
+    managementRole: string, sessionToken: string, 
+    pronouns?:string,
+    
 ): Promise<ManagementRole> {
     const managementResponse: Response = await fetch(
         `${BASE_URL}${ORGANIZATION_ENDPOINT}`,
@@ -33,6 +40,8 @@ export async function AddManager(
             method: "POST",
             headers: {
             "Content-Type": "application/json",
+            Authorization: `Bearer ${sessionToken}`
+            
             },
             body: JSON.stringify({
                 name: `${firstName} ${lastName}`,

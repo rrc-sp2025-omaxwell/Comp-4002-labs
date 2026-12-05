@@ -21,6 +21,10 @@
     "typescript": "^5.8.2"
   },
   "dependencies": {
+    "@clerk/express": "^2.1.103",
+    "@clerk/react": "^6.20.1",
+    "@clerk/react-router": "^3.7.15",
+    "@clerk/types": "^4.50.2",
     "dotenv": "^16.4.7"
   }
 }

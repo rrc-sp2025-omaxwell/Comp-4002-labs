@@ -2,15 +2,20 @@ import { useEffect, useState } from "react";
 import * as EmployeeService from "../services/employeeService"
 import { type DepartmentData } from "../../../../shared/types/department_data_type";
 import type { Dispatch, SetStateAction } from "react";
+import { useAuth } from "@clerk/react";
 
 type UseFormInputProps = {
   employees: DepartmentData;
   setEmployees: Dispatch<SetStateAction<DepartmentData>>;
 };
 
+
 export function useFormInput({
     employees, setEmployees
 }: UseFormInputProps) {
+
+    const {getToken, isSignedIn} = useAuth();
+
 // Hook controls values of the input.
     const [ departmentData, updateDepartmentData ] = useState<DepartmentData>(employees);
 
@@ -28,18 +33,24 @@ export function useFormInput({
         employeeName: string, departmentName: string
     ) => {
         try {
-            const result = await EmployeeService.createNewEmployee(
-                employeeName, departmentName
-            );
+            let sessionToken = isSignedIn? await getToken() : null;
 
-            if (!result.isValid) {
-                setError(result.errors.join(" "))
-                return false
+            if(!sessionToken) {
+                throw new Error("Not Authorized");
+            } else {
+                const result = await EmployeeService.createNewEmployee(
+                    employeeName, departmentName
+                );
+
+                if (!result.isValid) {
+                    setError(result.errors.join(" "))
+                    return false
+                }
+                setEmployees(result.data);
+                updateDepartmentData(result.data);
+                setError(null);
+                return true;
             }
-            setEmployees(result.data);
-            updateDepartmentData(result.data);
-            setError(null);
-            return true;
 
         } catch(errorObject) {
             setError(`${errorObject}`);
