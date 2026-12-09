@@ -13,6 +13,7 @@ const router: Router = express.Router();
 
 // Get All Employees Route
 router.get("/employees", 
+    requireAuth(),
     findOrCreateUser, 
     employeeController.getAllEmployees
 );

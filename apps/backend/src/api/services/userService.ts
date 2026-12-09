@@ -1,29 +1,15 @@
-import { User } from "@prisma/client";
-import prisma from "../../../prisma/client";
+import { PrismaClient, User } from "@prisma/client";
 
-export const getUserById = async(id: string): Promise<User|null> => {
-    const user: User | null = await prisma.user.findUnique(
-        {
-            where: {
-                id: id
-            }
-        }
-    );
+const prisma = new PrismaClient();
 
-    if (!user) {
-        return null;
-    } else {
-        return user;
-    }
-}
-
-export const createUser = async(userData: { id: string}): Promise<User> => {
-    const newUser = await prisma.user.create({
-        data: {
-            ...userData
+export const getOrCreateUser = async (userId: string): Promise<User> => {
+    return await prisma.user.upsert({
+        where: {
+            id: userId
+        },
+        update: {},
+        create: {
+            id: userId
         }
     });
-
-    return newUser;
-}
-
+};

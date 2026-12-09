@@ -3,24 +3,26 @@ import type { DepartmentData } from "../../../../../../shared/types/department_d
 import "./new_employee_form.css"
 import { useFormInput } from "../../../hooks/useFormInput"
 import type { Dispatch, SetStateAction } from "react";
-import { useOrganization } from "@clerk/react";
+import { useAuth, useOrganization } from "@clerk/react";
 
 type NewEmployeeFormProps = {
   employees: DepartmentData;
   setEmployees: Dispatch<SetStateAction<DepartmentData>>;
 };
 
-// Check if user is an admin
-const { membership } = useOrganization();
-const isAdmin = membership?.role === "org:admin";
-
 export function NewEmployeeForm({
     employees, setEmployees
 }: NewEmployeeFormProps) {
         
+    // Check if user is an admin
+    const { membership } = useOrganization();
+    const isAdmin = membership?.role === "org:admin";
+
     const [employeeName, setEmployeeName] = useState("");
     const [departmentName, setDepartmentName] = useState("");
     const {departmentData, error, createNewEmployee} = useFormInput( { employees, setEmployees})
+
+    
 
     async function handleFormSubmit(event: React.FormEvent<HTMLFormElement>) {
 
