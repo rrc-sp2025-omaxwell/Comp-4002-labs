@@ -15,7 +15,8 @@ export async function fetchDepartments() {
 
 export async function createNewEmployee(
     employeeName: string,
-    departmentName: string
+    departmentName: string,
+    sessionToken: string
 ): Promise<AddEmployeeResult> {
     let isValid = true;
     const errors: string[] = [];
@@ -50,7 +51,7 @@ export async function createNewEmployee(
     // Validation Succesful, add new eployee
     try {
         const updatedDepartmentData = await EmployeeRepo.AddEmployee(
-            employeeName, departmentName
+            employeeName, departmentName, sessionToken
         );
 
         return {isValid, data: updatedDepartmentData}
